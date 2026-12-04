@@ -1,1 +1,25 @@
 # Score
+
+A simple, mobile-first web app for keeping score in any game.
+
+## What it does
+
+- **Games**: save each game with its goal, rules, scoring and structure, or start from a template (Rummy 500, Hearts, Spades, Cribbage, Farkle, Yahtzee and more).
+- **Play**: add players or teams, enter scores each round, and see live standings.
+- **Finish**: automatic winner screen at a target score or after a set number of rounds, with an optional tie-breaker round.
+- **Records**: per-game records and history, plus an all-time player leaderboard and profiles.
+
+## Running it
+
+Score is a single static page with no build step. Open `index.html` in a browser, or serve the folder:
+
+```
+python3 -m http.server 8000
+```
+
+Data is stored only in the browser's `localStorage` on the device. There is no account, server or database.
+
+## Files
+
+- `index.html`: the whole app (markup, styles and script)
+- `manifest.webmanifest`, `icon-*.png`: lets the app be added to a phone's home screen
