@@ -33,3 +33,9 @@ Older saved data is upgraded automatically when the app loads.
 
 - `index.html`: the whole app (markup, styles and script)
 - `manifest.webmanifest`, `icon-*.png`: lets the app be added to a phone's home screen
+- `help/*.jpg`: screenshots shown in the in-app help center
+- `version.json`: the latest version number, read by Settings → Check for updates
+
+## Releasing a new version
+
+Bump `VERSION` and add an entry to `LOG` near the top of the script in `index.html`, then set the same number in `version.json`. Phones that are still on the old version will see an Update button in Settings.

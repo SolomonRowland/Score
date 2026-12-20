@@ -111,6 +111,17 @@ textarea.field{height:auto;min-height:120px;padding:14px 16px;line-height:1.5;re
 .sheet>.sh{font:700 22px "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;padding-right:48px}
 .mrow{display:flex;gap:10px;margin-top:8px}.sheet .mrow .btn{flex:1;padding:0 8px;font-size:15px}
 .btn.del{background:#B4442B;color:#fff}
+.hd{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.hd summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;font-weight:600;cursor:pointer}
+.hd summary::-webkit-details-marker{display:none}
+.hd summary .chv{margin-left:auto;display:flex;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.hd[open] summary .chv{transform:rotate(270deg)}
+.hd ol{margin:0;padding:0 18px 6px 38px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5}
+.hd p{padding:0 18px 14px;font-size:14px;color:var(--mute)}
+.shot{display:block;width:min(250px,72%);height:auto;margin:10px auto 16px;border-radius:20px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.12);background:var(--soft)}
+.tile.sm{width:36px;height:36px;border-radius:11px}
+.ver{font:700 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.log{display:flex;flex-direction:column;gap:6px}.log ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+.dot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:#D9480F;border:2px solid var(--bg)}
 .sq{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pk.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .ring{width:28px;height:28px;border-radius:50%;border:2px solid var(--field);flex:none}
@@ -207,6 +218,24 @@ const dur=ms=>{const m=Math.max(1,Math.round(ms/6e4));return m<60?m+' min':Math.
 
 /* ---------- data ---------- */
 const KEY='score.app.v1';
+const VERSION='1.3';
+const LOG=[
+ {v:'1.3',d:'Dec 20, 2026',n:['Settings page behind the gear','Help center with step-by-step guides and pictures','App version, revision history and an Update button']},
+ {v:'1.2',d:'Dec 20, 2026',n:['Top of each screen sits clear of the iPhone status bar blur']},
+ {v:'1.1',d:'Dec 20, 2026',n:['New scoring styles: tap the winner, or points by finishing place','More options: starting score, counting down, running totals, win by 2, bust','Back, X, Save, Cancel and Delete work the same on every screen','Delete a past result, with Undo','New templates: Darts 301, Race night, Best of five']},
+ {v:'1.0',d:'Dec 4, 2026',n:['First version: games, templates, teams, tie-breakers, records and player leaderboard']}];
+const HELP=[
+ {i:'plus',t:'Add a game',img:'help/add-game.jpg',alt:'The Add a game screen with a Blank game option and a list of templates',s:['On the home screen, tap <b>Add game</b>.','Pick a <b>template</b> such as Rummy 500 or Hearts, or tap <b>Blank game</b> to build your own.','Change anything you like: name, colour, how to win, scoring and rules.','Tap <b>Save game</b> at the bottom.']},
+ {i:'hash',t:'Choose how a game is scored',img:'help/scoring.jpg',alt:'The Scoring section of the game form with Points, Winner and Places',s:['In the game form, find <b>Scoring</b>.','<b>Points</b>: you type what each player scored. Add <b>shortcuts</b> for common plays, like “Went out +25”.','<b>Winner</b>: you just tap who won each round.','<b>Places</b>: you tap players in finishing order and set the points for 1st, 2nd, 3rd.','Open <b>More options</b> for a starting score, counting down (like darts), running totals, win by 2, bust and tie-breakers.']},
+ {i:'play',t:'Start a game and add players',img:'help/players.jpg',alt:'The Who’s playing screen with players assigned to teams',s:['Tap <b>Start game</b> and choose the game.','Type each name and tap <b>Add</b>, or tap someone under <b>Played before</b>.','For sides, switch to <b>Teams</b> and tap a player’s team chip to move them. The shuffle button at the top right mixes things up.','Tap <b>Start</b>.']},
+ {i:'edit',t:'Enter scores',img:'help/enter.jpg',alt:'The enter scores screen with plus and minus buttons and shortcuts for each player',s:['On the scoreboard, tap <b>Enter scores</b> at the end of each round.','Type a number, or tap <b>−</b> and <b>+</b>. Hold them down to move quickly.','Tap a shortcut to add it. Tap <b>+/−</b> to turn a number into minus points.','Tap <b>Save</b>. The scoreboard re-sorts by place.']},
+ {i:'undo',t:'Fix a mistake',s:['On the scoreboard, tap <b>See all rounds</b>.','Tap any row to change it, then <b>Save changes</b>.','<b>Undo last</b> removes the most recent round. You can undo that too.']},
+ {i:'trophy',t:'Finish a game',img:'help/finish.jpg',alt:'The winner popup with Keep playing and End game buttons',s:['If the game has a target or a set number of rounds, Score announces the winner automatically.','Choose <b>End game</b> to save the result, or <b>Keep playing</b>.','For any game, <b>End game</b> at the bottom left finishes it whenever you like.','If first place is tied, Score offers a <b>tie-breaker</b> round between the tied players.']},
+ {i:'bars',t:'Records, history and the leaderboard',img:'help/records.jpg',alt:'A game’s Records tab showing games played, highest score and most wins',s:['Tap a game on the home screen, then <b>Records</b> or <b>History</b>.','Tap any past result to see the full standings. The bin at the top right deletes it.','<b>Leaderboard</b> on the home screen ranks everyone across all games. Tap a player for their profile.']},
+ {i:'trash',t:'Edit or delete a game',s:['Open the game and tap the <b>three dots</b> at the top right.','Choose <b>Edit game</b>, <b>Duplicate</b> or <b>Delete game</b>.','Deleting a game also removes its saved results. Score always asks first.']},
+ {i:'settings',t:'Updates and your data',s:['Everything is saved on this phone only. There is no account.','<b>Settings → Check for updates</b> looks for a newer version. Updating never removes your games.','Clearing Safari’s website data, or deleting the home screen app, erases your games and history.']}];
+let U={s:'idle',v:null};
+const cmpV=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
 let S;
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function seed(){
@@ -336,7 +365,7 @@ function vHome(){
   const recent=[...S.sessions].sort((a,b)=>b.end-a.end).slice(0,3).map(s=>{const g=G(s.gameId);if(!g)return'';const rk=ranked(g,s.players,s.rounds,s.base);
     return `<button class="card tap row" data-a="openSession" data-id="${s.id}" style="padding:12px 14px">${avatar(rk[0].name,34)}<span class="grow"><b style="font-weight:600">${esc(rk[0].name)}</b> won ${esc(g.name)}<span class="sub" style="display:block">${ago(s.end)} · ${fmt(rk[0].total)} pts · ${plural(s.players.length,'player')}</span></span>${ic('chev',18)}</button>`}).join('');
   return `<header class="top" style="padding:22px 20px 4px"><div class="t"><div class="row" style="gap:10px"><span class="tile" style="background:var(--ink);color:var(--bg);width:36px;height:36px;border-radius:11px">${ic('bars',18)}</span><h1 class="disp" style="font-size:34px;font-weight:700">Score</h1></div><span class="sub" style="font-size:15px;margin-top:4px">Keep score for any game.</span></div>
-    <button class="ib" data-a="menuHome" aria-label="Settings">${ic('settings')}</button></header>
+    <button class="ib" data-a="settings" aria-label="Settings${U.s==='available'?', update available':''}" style="position:relative">${ic('settings')}${U.s==='available'?'<span class="dot"></span>':''}</button></header>
   <main class="body" style="gap:16px">${live}
     <div class="facts" style="gap:12px">
       <button class="btn pri" data-a="pick" style="height:128px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:20px 18px;font-size:17px;border-radius:20px">${ic('play',26)}Start game</button>
@@ -345,7 +374,7 @@ function vHome(){
     ${S.games.length?S.games.map(g=>{const c=S.sessions.filter(s=>s.gameId===g.id).length;return `<button class="card tap row" data-a="openGame" data-id="${g.id}" style="padding:14px">${gtile(g)}<span class="grow" style="display:flex;flex-direction:column"><b style="font-weight:600;font-size:16px">${esc(g.name)}</b><span class="sub">${endText(g)}${c?' · Played '+c+'×':' · New'}</span></span>${ic('chev',18)}</button>`}).join(''):`<div class="card empty">${ic('flag',28)}<b>No games yet</b><span>Add the games you play and Score will remember their rules and records.</span><button class="btn ink" data-a="newGame" style="flex:none">Add your first game</button></div>`}
     ${ppl.length?`<h2 class="sec-h fi">${ic('users',14)}Players</h2><button class="card tap row" data-a="players" style="padding:14px"><span class="row" style="gap:0">${ppl.slice(0,4).map((p,k)=>`<span style="margin-left:${k?-10:0}px;border:2px solid var(--card);border-radius:50%;display:flex">${avatar(p.name,34)}</span>`).join('')}</span><span class="grow"><b style="font-weight:600">Leaderboard</b><span class="sub" style="display:block">${esc(ppl[0].name)} leads with ${plural(ppl[0].wins,'win')}</span></span>${ic('chev',18)}</button>`:''}
     ${recent?`<h2 class="sec-h fi">${ic('trophy',14)}Recent results</h2>${recent}`:''}
-    ${S.sample!==false?`<p class="note">Sample games and results are loaded so you can explore. Clear them in settings.</p>`:''}
+    ${S.sample!==false?`<p class="note">Sample games and results are loaded so you can explore. Clear them in Settings.</p>`:''}
   </main>`}
 
 function vPick(){
@@ -354,6 +383,26 @@ function vPick(){
     ${g.summary?`<span class="sub" style="font-size:14px">${esc(g.summary)}</span>`:''}
     <span class="chips"><span class="chip" style="height:28px;font-size:12px">${ic(g.end==='target'?'target':g.end==='rounds'?'hash':'flag')}${endText(g)}</span><span class="chip" style="height:28px;font-size:12px">${ic('trophy')}${goalText(g)}</span></span></button>`).join('')}
     <button class="btn" data-a="newGame" style="border:1.5px dashed var(--field);color:var(--mute)">${ic('plus',18)}New game</button></main>`}
+
+function vSettings(){
+  const st=U.s==='checking'?'Checking…':U.s==='available'?'Version '+esc(U.v)+' is ready':U.s==='current'?'You have the latest version':U.s==='error'?'Couldn’t check. Are you online?':'Tap to see if there’s a newer version';
+  return top('Settings','','home')+`<main class="body">
+   <button class="card tap row" data-a="help" style="padding:14px"><span class="tile" style="background:var(--acc);color:var(--on)">${ic('book')}</span><span class="grow"><b style="font-weight:600;font-size:16px">Help center</b><span class="sub" style="display:block">Step-by-step guides with pictures</span></span>${ic('chev',18)}</button>
+   <div class="group">${h3('bolt','App version')}
+    <div class="row"><span class="grow"><b class="disp" style="font-size:24px;font-weight:700">Version ${VERSION}</b><span class="sub" style="display:block" role="status">${st}</span></span>${U.s==='current'?`<span style="color:var(--good);display:flex">${ic('check')}</span>`:''}</div>
+    ${U.s==='available'?`<button class="btn pri" data-a="doUpdate" style="flex:none">${ic('bolt',18)}Update to version ${esc(U.v)}</button>`:`<button class="btn ghost" data-a="checkUpdate" style="flex:none" ${U.s==='checking'?'disabled':''}>${ic('undo',18)}${U.s==='idle'?'Check for updates':'Check again'}</button>`}
+    <span class="sub">Updating never removes your games or history.</span></div>
+   <div class="group">${h3('clock','Revision history')}
+    ${LOG.map((r,k)=>`${k?'<div class="hr"></div>':''}<div class="log"><div class="row" style="gap:8px"><span class="ver">${r.v}</span><span class="sub grow">${r.d}</span>${r.v===VERSION?'<span class="sub" style="color:var(--good);font-weight:600">Installed</span>':''}</div><ul>${r.n.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+   <div class="group">${h3('cards','Your data')}<span class="sub" style="margin-top:-8px">Score keeps your games and results on this device only.</span>
+    <button class="mi" data-a="resetSample">${ic('undo')}Load sample games</button><button class="mi bad" data-a="wipe">${ic('trash')}Erase everything</button></div>
+  </main>`}
+
+function vHelp(){
+  return top('Help center','How to do everything in Score','settings')+`<main class="body" style="gap:10px">
+   ${HELP.map((h,k)=>`<details class="hd" ${k?'':'open'}><summary><span class="tile sm" style="background:var(--soft);color:var(--ink)">${ic(h.i,18)}</span><span>${h.t}</span><span class="chv">${ic('chev',18)}</span></summary>
+    ${h.img?`<img class="shot" src="${h.img}" alt="${esc(h.alt)}" loading="lazy" width="600" height="1000">`:''}<ol>${h.s.map(x=>`<li>${x}</li>`).join('')}</ol><p></p></details>`).join('')}
+   <p class="note">Score version ${VERSION}</p></main>`}
 
 function vTemplates(){
   return top('Add a game','Start from a template or build your own','home')+`<main class="body">
@@ -557,7 +606,7 @@ function tieM(){const L=S.live,g=G(L.gameId),ids=tiedTop(),names=ids.map(i=>L.pl
 
 /* ---------- render ---------- */
 function render(){const v=V.view;
-  app.innerHTML=v==='templates'?vTemplates():v==='players'?vPlayers():v==='player'?vPlayer():v==='pick'?vPick():v==='game'?vGame():v==='form'?vForm():v==='setup'?vSetup():v==='play'?vPlay():v==='enter'?vEnter():v==='rounds'?vRounds():v==='result'?vResult():vHome();
+  app.innerHTML=v==='settings'?vSettings():v==='help'?vHelp():v==='templates'?vTemplates():v==='players'?vPlayers():v==='player'?vPlayer():v==='pick'?vPick():v==='game'?vGame():v==='form'?vForm():v==='setup'?vSetup():v==='play'?vPlay():v==='enter'?vEnter():v==='rounds'?vRounds():v==='result'?vResult():vHome();
   document.querySelector('meta[name=theme-color]').content=v==='result'?'#121317':getComputedStyle(document.body).backgroundColor}
 
 /* ---------- actions ---------- */
@@ -571,6 +620,8 @@ const A={
   home:()=>go('home'),pick:()=>go('pick'),resume:()=>go('play'),backPlay:()=>go('play'),backGame:()=>go('game'),backResult,
   backSetup:()=>go(setup&&setup.from==='game'&&G(V.id)?'game':'pick'),
   backForm:()=>{const out=()=>go(F.id?'game':'templates');if(formKey()===F0)return out();confirmM('Discard changes?','What you changed on this game won’t be saved.','Discard',out,true,'Keep editing')},
+  settings:()=>go('settings'),help:()=>go('help'),checkUpdate:()=>checkUpdate(false),
+  doUpdate:()=>{toast('Updating…');fetch(location.href.split('#')[0].split('?')[0],{cache:'reload'}).catch(()=>{}).then(()=>location.reload())},
   newGame:()=>go('templates'),templates:()=>go('templates'),
   blank:()=>{F=blankForm();F0=formKey();go('form');setTimeout(()=>document.getElementById('f-name')?.focus(),50)},
   tpl:el=>{F=toForm(TPL[+el.dataset.i]);F0=formKey();go('form')},
@@ -646,7 +697,7 @@ const A={
     <div class="facts"><div class="fact">${fi('trophy','Goal')}<b>${goalText(g)}</b></div><div class="fact">${fi('flag','Ends')}<b>${endText(g)}</b></div></div>
     <p class="rules" style="font-size:15px">${esc(g.rules||'No rules written yet.')}</p><button class="btn ink" data-a="closeM">Got it</button>`)},
   rematch:el=>{const s=S.sessions.find(x=>x.id===el.dataset.id);if(S.live){M={fn:()=>{S.live=null;A.rematch(el)}};return confirmM('Leave the current game?','A game is still in progress. Starting again discards it.','Start new',M.fn,true)}closeM();startLive(s.gameId,s.players,s.members)},
-  menuHome:()=>sheet(`<h2 class="sh">Settings</h2><p class="sub">Score keeps your games and results on this device.</p><button class="mi" data-a="resetSample">${ic('undo')}Load sample games</button><button class="mi bad" data-a="wipe">${ic('trash')}Start fresh (erase everything)</button>`),
+  menuHome:()=>go('settings'),
   resetSample:()=>confirmM('Load sample games?','This replaces everything with the sample games and results.','Load samples',()=>{S=migrate(seed());save();go('home')}),
   wipe:()=>confirmM('Erase everything?','All games, results and any game in progress will be removed from this device.','Erase',()=>{S=migrate({games:[],sessions:[],live:null,sample:false});save();go('home')},true),
   okM:()=>{const fn=M&&M.fn;closeM();fn&&fn()},closeM,
@@ -654,6 +705,9 @@ const A={
 };
 function setE(i,v){E.d[i]=String(v);const inp=document.getElementById('e'+i);if(inp){inp.value=E.d[i];inp.style.color=v<0?'var(--bad)':''}updPv(i)}
 function updPv(i){const L=S.live,g=G(L.gameId),t=totals(L.players.length,L.rounds.filter((_,k)=>k!==E.idx),L.base);const el=document.getElementById('pv'+i);if(el)el.textContent=fmt(t[i])+' → '+fmt(t[i]+entryVal(g,i,t[i]))}
+function checkUpdate(quiet){if(!quiet){U={s:'checking',v:null};if(V.view==='settings')render()}
+  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{U={s:cmpV(j.version,VERSION)>0?'available':'current',v:String(j.version)}})
+   .catch(()=>{U={s:quiet?'idle':'error',v:null}}).then(()=>{if(V.view==='settings'||(V.view==='home'&&U.s==='available'&&!layer.innerHTML))render()})}
 function rerenderForm(){const y=window.scrollY;render();window.scrollTo(0,y)}
 
 let holdT=0,holdI=0,held=false;const holdEnd=()=>{clearTimeout(holdT);clearInterval(holdI)};
@@ -674,6 +728,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.innerHTML)clo
 document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.e!==undefined)e.target.select()});
 setInterval(()=>{const c=document.getElementById('clock');if(c&&S.live)c.textContent=dur(Date.now()-S.live.start)},30000);
 render();
+checkUpdate(true);
 }
 </script>
 </body>
