@@ -19,6 +19,16 @@ python3 -m http.server 8000
 
 Data is stored only in the browser's `localStorage` on the device. There is no account, server or database.
 
+## Saved data
+
+Everything is one JSON object in `localStorage` under `score.app.v1` (a copy of the last loaded state is kept under `score.app.v1.backup`).
+
+- `games[]`: each game's settings. Besides name, goal, rules and player range, a game has a scoring method (`points`, `winner` or `place`), an ending (`target`, `rounds` or `open`), and options such as starting score, counting down, win by 2, bust and tie-breaker.
+- `sessions[]`: finished games, each with its players and a `rounds` table. `rounds[r][p]` is the signed change to player `p`'s total in round `r`, and a total is the starting score plus the sum.
+- `live`: the game in progress, in the same shape.
+
+Older saved data is upgraded automatically when the app loads.
+
 ## Files
 
 - `index.html`: the whole app (markup, styles and script)
